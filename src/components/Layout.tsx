@@ -9,6 +9,7 @@ import ImageLightbox from './Image'
 export default function Layout() {
   const location = useLocation()
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const currentTab = getCurrentTab(location.pathname)
   const currentNavItem = NAV.find(
     (item) => item.path === currentTab.basePath
@@ -24,9 +25,17 @@ export default function Layout() {
     document.body.style.overflow = mobileOpen ? 'hidden' : ''
   }, [mobileOpen])
 
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 10)
+    }
+    window.addEventListener('scroll', handleScroll)
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
   return (
     <div className="md-container">
-      <header className="md-header">
+      <header className={`md-header ${scrolled ? 'scrolled' : ''}`}>
         <div className="md-header__inner">
           <Link to="/" className="md-header__title">
             <img

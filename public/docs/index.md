@@ -14,9 +14,6 @@ hideToc: true
 - [Введение](guides/core)
 - [Терминология хостинга](guides/terms)
 - [Работа с панелью](guides/panel)
-- [Бэкапы](guides/backups)
-- [Миры](guides/worlds)
-- [Права (Permissions)](guides/permissions)
 - [Ядра](guides/core)
 - [Смена версии](guides/version)
 - [Плагины](guides/plugins)
@@ -31,5 +28,4 @@ hideToc: true
 - [Миры](guides/worlds)
 - [Права (Permissions)](guides/permissions)
 - [Ресурс-пак](guides/resourcepack)
-
 - [Частые вопросы и ошибки](guides/faq)
