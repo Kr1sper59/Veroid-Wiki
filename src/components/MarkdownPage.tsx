@@ -7,6 +7,7 @@ import { useLocation, Link } from 'react-router-dom'
 import { DOC_PATH_BY_ROUTE, DOC_PATH_TO_ROUTE } from '../routes'
 import CodeBlock from './CodeBlock'
 import TableOfContents from './TableOfContents'
+import { useScrollReveal } from './Scroll'
 
 function toAppPath(href: string): string | null {
   if (!href.startsWith('/') || href === '/') return null
@@ -81,6 +82,8 @@ export default function MarkdownPage() {
 
   const docPath = getDocPath(location.pathname)
   const currentDocPath = getCurrentDocPath(location.pathname)
+
+  useScrollReveal('.md-content.md-rendered > *', loading || error || !content ? null : `${docPath}:${content}`)
 
   useEffect(() => {
     if (!docPath) {

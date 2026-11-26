@@ -59,7 +59,7 @@ body::before {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  max-width: 1440px;
+  max-width: none;
   margin: 0 auto;
   padding: 0 1.5rem;
   height: 100%;
@@ -184,7 +184,7 @@ body::before {
 }
 
 .md-main {
-  max-width: 1440px;
+  max-width: none;
   margin: 0 auto;
   width: 100%;
   display: flex;
@@ -206,9 +206,9 @@ body::before {
 
 .md-sidebar--primary {
   position: fixed;
-  left: max(1rem, calc((100vw - 1440px) / 2 + 1rem));
+  left: 1rem;
   top: 96px;
-  width: 300px;
+  width: 280px;
   max-height: calc(100vh - 120px);
   overflow-y: auto;
   z-index: 10;
@@ -223,10 +223,11 @@ body::before {
 
 .md-main__content {
   flex: 1;
-  margin-left: 340px;
-  margin-right: 2rem;
+  min-width: 0;
+  margin-left: 312px;
+  margin-right: 268px;
   padding: 2rem;
-  max-width: 750px;
+  max-width: none;
 }
 
 .md-main__content--no-sidebar {
@@ -276,7 +277,8 @@ body::before {
 
 .md-content {
   background-color: transparent;
-  max-width: calc(100vw - 340px - 280px - 6rem);
+  max-width: 1120px;
+  margin: 0 auto;
   animation: fadeIn 0.4s ease-out;
 }
 
@@ -322,7 +324,7 @@ body::before {
 .md-content h1 {
   font-size: clamp(1.9rem, 4vw, 2.6rem);
   letter-spacing: -0.02em;
-  max-width: 850px;
+  max-width: none;
   background: none;
   -webkit-background-clip: initial;
   background-clip: initial;
@@ -383,7 +385,7 @@ body::before {
 .md-code-block {
   position: relative;
   margin: 1.2em 0;
-  max-width: 750px;
+  max-width: none;
   border-radius: 10px;
   border: 1px solid var(--md-border);
   overflow: hidden;
@@ -937,7 +939,7 @@ body::before {
 /* Table of Contents */
 .md-toc {
   position: fixed;
-  right: max(2rem, calc((100vw - 1440px) / 2 + 2rem));
+  right: 1rem;
   top: 96px;
   width: 240px;
   max-height: calc(100vh - 120px);
@@ -1040,9 +1042,33 @@ body::before {
   .md-toc {
     display: none;
   }
+}
 
-  .md-main__content {
-    margin-right: 5vw;
-    max-width: 1120px;
+@media (min-width: 901px) and (max-width: 1280px) {
+  .md-main__content:not(.md-main__content--no-sidebar) {
+    margin-left: 312px;
+    margin-right: 1.5rem;
+    max-width: none;
+  }
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
