@@ -43,7 +43,6 @@ export function useCursorSpotlight(selector: string) {
         const centerX = rect.width / 2;
         const centerY = rect.height / 2;
 
-        // Вычисляем угол наклона от -4 до 4 градусов
         const rotateX = ((y - centerY) / centerY) * -4;
         const rotateY = ((x - centerX) / centerX) * 4;
 
