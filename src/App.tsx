@@ -17,7 +17,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<MarkdownPage />} />
-          <Route path="guides/core" element={<MarkdownPage />} />
+          <Route path="guides/kernel" element={<MarkdownPage />} />
           <Route path="guides/version" element={<MarkdownPage />} />
           <Route path="guides/plugins" element={<MarkdownPage />} />
           <Route path="guides/sftp" element={<MarkdownPage />} />

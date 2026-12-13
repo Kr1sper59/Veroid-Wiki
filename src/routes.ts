@@ -7,7 +7,7 @@ export interface NavItem {
 
 export const DOC_PATH_BY_ROUTE: Record<string, string> = {
   '/': 'index.md',
-  '/guides/core': 'guides/core.md',
+  '/guides/kernel': 'guides/kernel.md',
   '/guides/version': 'guides/version.md',
   '/guides/sftp': 'guides/sftp.md',
   '/guides/plugins': 'guides/plugins.md',
@@ -49,7 +49,7 @@ export const NAV: NavItem[] = [
       { label: 'Бэкапы', path: 'guides/backups', docPath: 'guides/backups.md' },
       { label: 'Миры', path: 'guides/worlds', docPath: 'guides/worlds.md' },
       { label: 'Права (Permissions)', path: 'guides/permissions', docPath: 'guides/permissions.md' },
-      { label: 'Ядра', path: 'guides/core', docPath: 'guides/core.md' },
+      { label: 'Ядра', path: 'guides/kernel', docPath: 'guides/kernel.md' },
       { label: 'Смена версии', path: 'guides/version', docPath: 'guides/version.md' },
       { label: 'Плагины', path: 'guides/plugins', docPath: 'guides/plugins.md' },
       { label: 'Моды', path: 'guides/mods', docPath: 'guides/mods.md' },
